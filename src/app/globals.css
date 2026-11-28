@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* Obsidian backdrop - the deep dark foundation */
+:root {
+  --obsidian: #05070A;
+  --orb-cyan: #00D4FF;
+  --orb-violet: #8B5CF6;
+  --orb-pink: #EC4899;
+}
+
+@theme inline {
+  --color-obsidian: var(--obsidian);
+  --color-orb-cyan: var(--orb-cyan);
+  --color-orb-violet: var(--orb-violet);
+  --color-orb-pink: var(--orb-pink);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+}
+
+/* Liquid Glass animation keyframes */
+@keyframes orb-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(20px, -15px) scale(1.05);
+  }
+  66% {
+    transform: translate(-15px, 10px) scale(0.95);
+  }
+}
+
+@keyframes orb-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Base styles */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--obsidian);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Glass card utility */
+.glass {
+  background-color: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1.5rem;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Specular highlight for glass cards */
+.glass-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.3) 30%,
+    rgba(255, 255, 255, 0.3) 70%,
+    transparent
+  );
+  border-radius: 1.5rem 1.5rem 0 0;
+}
+
+/* Eco mode - static glass, no animations */
+.preset-static .ambient-orb,
+.preset-static .reactive-orb-glow {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Focus states for accessibility */
+button:focus-visible {
+  outline: 2px solid var(--orb-cyan);
+  outline-offset: 2px;
+}
+
+/* Remove default button styles */
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Safe area utilities */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Prevent text selection on controls */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Touch target minimum */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}

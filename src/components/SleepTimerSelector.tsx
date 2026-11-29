@@ -12,9 +12,7 @@ const TIMER_OPTIONS: { value: SleepTimerPreset; label: string }[] = [
 ];
 
 export function SleepTimerSelector() {
-  const { sleepTimer, timerRemaining, setSleepTimer, status } = useAudio();
-
-  const isPlaying = status === 'playing';
+  const { sleepTimer, timerRemaining, setSleepTimer } = useAudio();
 
   // Format remaining time as mm:ss
   const formatTime = (seconds: number): string => {
@@ -36,9 +34,9 @@ export function SleepTimerSelector() {
       {/* Countdown display */}
       {timerRemaining !== null && timerRemaining > 0 && (
         <div className="text-center">
-          <span className="text-sm text-white/50">
+          <span className="font-jetbrains text-sm text-[#737373]">
             Sleep in{' '}
-            <span className="text-white/80 tabular-nums font-medium">
+            <span className="font-dotgothic text-white tabular-nums">
               {formatTime(timerRemaining)}
             </span>
           </span>
@@ -48,7 +46,7 @@ export function SleepTimerSelector() {
       {/* Warning when approaching fade */}
       {timerRemaining !== null && timerRemaining <= 10 && timerRemaining > 0 && (
         <div className="text-center">
-          <span className="text-xs text-amber-400/80">
+          <span className="font-jetbrains text-xs text-[#D71921] uppercase tracking-wide">
             Fading out...
           </span>
         </div>

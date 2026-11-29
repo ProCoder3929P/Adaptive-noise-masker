@@ -1,52 +1,24 @@
 @import "tailwindcss";
 
-/* Obsidian backdrop - the deep dark foundation */
+/* Nothing OS OLED Hardware Palette */
 :root {
-  --obsidian: #05070A;
-  --orb-cyan: #00D4FF;
-  --orb-violet: #8B5CF6;
-  --orb-pink: #EC4899;
+  --oled-black: #000000;
+  --carbon-dark: #0D0D0D;
+  --carbon-border: #222222;
+  --white: #FFFFFF;
+  --ash: #737373;
+  --nothing-red: #D71921;
 }
 
 @theme inline {
-  --color-obsidian: var(--obsidian);
-  --color-orb-cyan: var(--orb-cyan);
-  --color-orb-violet: var(--orb-violet);
-  --color-orb-pink: var(--orb-pink);
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-}
-
-/* Liquid Glass animation keyframes */
-@keyframes orb-float {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(20px, -15px) scale(1.05);
-  }
-  66% {
-    transform: translate(-15px, 10px) scale(0.95);
-  }
-}
-
-@keyframes orb-pulse {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.6;
-    transform: scale(1.02);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
+  --color-oled-black: var(--oled-black);
+  --color-carbon-dark: var(--carbon-dark);
+  --color-carbon-border: var(--carbon-border);
+  --color-white: var(--white);
+  --color-ash: var(--ash);
+  --color-nothing-red: var(--nothing-red);
+  --font-dot-gothic: var(--font-dot-gothic);
+  --font-jetbrains: var(--font-jetbrains-mono);
 }
 
 /* Base styles */
@@ -55,54 +27,34 @@ html {
 }
 
 body {
-  background-color: var(--obsidian);
-  color: #ffffff;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--oled-black);
+  color: var(--white);
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
   min-height: 100dvh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Glass card utility */
-.glass {
-  background-color: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(40px);
-  -webkit-backdrop-filter: blur(40px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 1.5rem;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.22),
-    0 20px 40px rgba(0, 0, 0, 0.45);
+/* Hardware card utility */
+.hardware-card {
+  background-color: var(--carbon-dark);
+  border: 1px solid var(--carbon-border);
+  border-radius: 0.75rem;
 }
 
-/* Specular highlight for glass cards */
-.glass-highlight {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgba(255, 255, 255, 0.3) 30%,
-    rgba(255, 255, 255, 0.3) 70%,
-    transparent
-  );
-  border-radius: 1.5rem 1.5rem 0 0;
+/* Dot-matrix display text */
+.font-dotgothic {
+  font-family: var(--font-dot-gothic), 'DotGothic16', monospace;
 }
 
-/* Eco mode - static glass, no animations */
-.preset-static .ambient-orb,
-.preset-static .reactive-orb-glow {
-  animation: none !important;
-  transition: none !important;
+.font-jetbrains {
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
 }
 
 /* Focus states for accessibility */
 button:focus-visible {
-  outline: 2px solid var(--orb-cyan);
+  outline: 2px solid var(--nothing-red);
   outline-offset: 2px;
 }
 
@@ -135,4 +87,42 @@ button {
 .touch-target {
   min-height: 44px;
   min-width: 44px;
+}
+
+/* Nothing Red glow */
+.glow-red {
+  box-shadow: 0 0 8px rgba(215, 25, 33, 0.5);
+}
+
+/* LED indicator pulse */
+@keyframes led-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-led-pulse {
+  animation: led-pulse 2s ease-in-out infinite;
+}
+
+/* Segmented meter */
+.segment {
+  transition: background-color 0.1s ease-out;
+}
+
+.segment-active {
+  background-color: var(--nothing-red);
+}
+
+.segment-inactive {
+  background-color: var(--carbon-border);
+}
+
+/* Canvas layer */
+canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }

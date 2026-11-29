@@ -2,6 +2,10 @@
 
 import { type ReactNode } from 'react';
 
+/**
+ * SegmentedControl - Nothing OS tactile pill switch
+ * Crisp mechanical control with Nothing Red active state
+ */
 interface SegmentedControlOption<T extends string> {
   value: T;
   label: string;
@@ -27,10 +31,9 @@ export function SegmentedControl<T extends string>({
       role="radiogroup"
       aria-label={ariaLabel}
       className={`
-        relative flex p-1 rounded-2xl
-        bg-white/[0.04]
-        backdrop-blur-xl
-        border border-white/[0.08]
+        relative flex p-1 rounded-xl
+        bg-black
+        border border-[#222222]
         ${disabled ? 'opacity-50 pointer-events-none' : ''}
       `}
     >
@@ -44,14 +47,14 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(option.value)}
             disabled={disabled}
             className={`
-              relative flex-1 py-3 px-4 rounded-xl
-              font-medium text-sm
-              transition-all duration-200 ease-out
+              relative flex-1 py-3 px-4 rounded-lg
+              font-jetbrains font-medium text-sm uppercase tracking-wide
+              transition-all duration-150 ease-out
               min-h-[44px]
               touch-target
               ${isSelected
-                ? 'bg-white/[0.12] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]'
-                : 'text-white/60 hover:text-white/80 active:bg-white/[0.05]'
+                ? 'bg-[#D71921] text-white'
+                : 'text-[#737373] hover:text-white active:bg-[#0D0D0D]'
               }
             `}
           >

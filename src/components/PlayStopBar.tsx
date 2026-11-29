@@ -27,9 +27,10 @@ export function PlayStopBar() {
       <div className="mx-4 mb-4">
         <div
           className="
-            glass
+            bg-[#0D0D0D]
+            border border-[#222222]
             flex items-center justify-center py-4 px-6
-            rounded-3xl
+            rounded-2xl
           "
         >
           <button
@@ -39,23 +40,23 @@ export function PlayStopBar() {
             className={`
               relative flex items-center justify-center
               w-16 h-16 rounded-full
-              transition-all duration-200
+              transition-all duration-150
               touch-target
+              border-2
               ${isPlaying
-                ? 'bg-white/[0.15] text-white hover:bg-white/[0.2]'
-                : 'bg-gradient-to-br from-cyan-500 to-blue-600 text-white hover:from-cyan-400 hover:to-blue-500'
+                ? 'bg-[#D71921] border-[#D71921] text-white hover:bg-[#B01519]'
+                : 'bg-black border-[#D71921] text-[#D71921] hover:bg-[#D71921] hover:text-white'
               }
               ${isLoading ? 'opacity-70' : ''}
               active:scale-95
-              shadow-lg
             `}
           >
             {isLoading ? (
-              <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <div className="w-6 h-6 border-2 border-current border-t-transparent rounded-full animate-spin" />
             ) : isPlaying ? (
-              <Square size={24} fill="currentColor" strokeWidth={0} />
+              <Square size={20} fill="currentColor" strokeWidth={0} />
             ) : (
-              <Play size={24} fill="currentColor" strokeWidth={0} className="ml-1" />
+              <Play size={20} fill="currentColor" strokeWidth={0} className="ml-1" />
             )}
           </button>
         </div>

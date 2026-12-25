@@ -35,6 +35,8 @@ No App Store download or `.apk` file is required—you can install the app direc
 * **Noise Color Profiles:**
   * **Brown Noise ($1/f^2$):** Deeper low-end rumble ideal for blocking traffic, AC hum, and engine noise on non-ANC EarPods.
   * **Pink Noise ($1/f$):** Balanced spectrum for masking office and cafe chatter.
+*  **Real-Time Telemetry Panel:** Displays live acoustic metrics, active filter levels, and audio engine diagnostics while running.
+* **Built-In Update Checker:** Detects new app releases and refreshes cached Service Worker assets cleanly.
 * **Microphone Selector:** Switch between your phone's internal microphone and connected EarPods/headset mics.
 * **Sleep / Focus Timer:** Built-in countdown presets (`15m`, `30m`, `60m`) with a gentle fade-out and automatic mic cleanup.
 * **Background & Offline Playback:** Continues playing when your screen locks and works offline via Service Worker caching.

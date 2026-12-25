@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* FIX 2.2: Import @fontsource packages to eliminate build-time network dependency */
+@import '@fontsource/dotgothic16';
+@import '@fontsource/jetbrains-mono';
+
+/* Nothing OS OLED Hardware Palette */
+:root {
+  --oled-black: #000000;
+  --carbon-dark: #0D0D0D;
+  --carbon-border: #222222;
+  --white: #FFFFFF;
+  --ash: #737373;
+  --nothing-red: #D71921;
+}
+
+@theme inline {
+  --color-oled-black: var(--oled-black);
+  --color-carbon-dark: var(--carbon-dark);
+  --color-carbon-border: var(--carbon-border);
+  --color-white: var(--white);
+  --color-ash: var(--ash);
+  --color-nothing-red: var(--nothing-red);
+  --font-dot-gothic: 'DotGothic16', sans-serif;
+  --font-jetbrains: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
+}
+
+/* Base styles */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--oled-black);
+  color: var(--white);
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hardware card utility */
+.hardware-card {
+  background-color: var(--carbon-dark);
+  border: 1px solid var(--carbon-border);
+  border-radius: 0.75rem;
+}
+
+/* Dot-matrix display text */
+.font-dotgothic {
+  font-family: var(--font-dot-gothic), 'DotGothic16', monospace;
+}
+
+.font-jetbrains {
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
+}
+
+/* Focus states for accessibility */
+button:focus-visible {
+  outline: 2px solid var(--nothing-red);
+  outline-offset: 2px;
+}
+
+/* Remove default button styles */
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Safe area utilities */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Prevent text selection on controls */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Touch target minimum */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Nothing Red glow */
+.glow-red {
+  box-shadow: 0 0 8px rgba(215, 25, 33, 0.5);
+}
+
+/* LED indicator pulse */
+@keyframes led-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-led-pulse {
+  animation: led-pulse 2s ease-in-out infinite;
+}
+
+/* Segmented meter */
+.segment {
+  transition: background-color 0.1s ease-out;
+}
+
+.segment-active {
+  background-color: var(--nothing-red);
+}
+
+.segment-inactive {
+  background-color: var(--carbon-border);
+}
+
+/* Canvas layer */
+canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
